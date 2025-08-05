@@ -8,19 +8,19 @@ Esse é um boilerplate de backend feito em **TypeScript**, usando **Express** co
 
 A estrutura de pastas foi projetada com a modularização em mente, onde cada "feature" (como `user` ou `product`) tem seu próprio diretório com todas as responsabilidades separadas.
 
-src/
-├── modules/          # Módulos/funções do sistema (ex: users, produtos, etc)
-│   └── user/
-│       ├── controllers/    # Controllers: lidam com as requisições HTTP
-│       ├── services/       # Lógica de negócio e regras
-│       ├── repositories/   # Acesso ao banco de dados via Prisma
-│       ├── dtos/           # Data Transfer Objects (tipagem para entrada/saída)
-│       └── routes/         # Definição das rotas do módulo
-├── routes/           # Roteamento principal (agrega os módulos)
-├── middlewares/      # Middlewares globais e específicos
-├── prisma/           # Arquivos do Prisma (schema e client)
-├── server.ts         # Configuração do Express e middlewares globais
-└── index.ts          # Ponto de entrada do servidor
+src/<br>
+├── modules/          # Módulos/funções do sistema (ex: users, produtos, etc)<br>
+│   └── user/<br>
+│       ├── controllers/    # Controllers: lidam com as requisições HTTP<br>
+│       ├── services/       # Lógica de negócio e regras<br>
+│       ├── repositories/   # Acesso ao banco de dados via Prisma<br>
+│       ├── dtos/           # Data Transfer Objects (tipagem para entrada/saída)<br>
+│       └── routes/         # Definição das rotas do módulo<br>
+├── routes/           # Roteamento principal (agrega os módulos)<br>
+├── middlewares/      # Middlewares globais e específicos<br>
+├── prisma/           # Arquivos do Prisma (schema e client)<br>
+├── server.ts         # Configuração do Express e middlewares globais<br>
+└── index.ts          # Ponto de entrada do servidor<br>
 
 
 ---
@@ -36,7 +36,7 @@ Certifique-se de ter o **Node.js** e o **npm** instalados.
 1.  Clone o repositório e instale as dependências:
 
     ```bash
-    git clone backend-boilerplate-ts
+    git clone https://github.com/VieiraNT/backend-boilerplate-ts
     cd backend-boilerplate-ts
     npm install
     ```
