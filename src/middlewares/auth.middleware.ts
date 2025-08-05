@@ -1,0 +1,31 @@
+import { Request, Response, NextFunction } from 'express'
+import jwt from 'jsonwebtoken'
+
+interface JwtPayload {
+  userId: string
+  isAdmin: boolean
+}
+
+export function adminAuth(req: Request, res: Response, next: NextFunction) {
+  const authHeader = req.headers.authorization
+  if (!authHeader) return res.status(401).json({ error: 'Token missing' })
+
+  const [, token] = authHeader.split(' ')
+
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET as string) as JwtPayload
+
+    if (!payload.isAdmin) {
+      return res.status(403).json({ error: 'Access denied: Admins only' })
+    }
+
+    req.user = {
+      id: payload.userId,
+      isAdmin: payload.isAdmin
+    }
+
+    next()
+  } catch {
+    return res.status(401).json({ error: 'Invalid token' })
+  }
+}
